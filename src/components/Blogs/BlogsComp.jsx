@@ -1,70 +1,109 @@
-// import React from "react";
-import BlogCard from "./BlogCard";
-import Img1 from "../../assets/blog/blog1.png";
-import Img2 from "../../assets/blog/blog2.png";
-import Img3 from "../../assets/blog/blog3.png";
+import { FaArrowRight, FaMedium } from "react-icons/fa6";
+import img1Small from "../../assets/optimized/blog1-640.webp";
+import img1Large from "../../assets/optimized/blog1-1120.webp";
+import img2Small from "../../assets/optimized/blog2-640.webp";
+import img2Large from "../../assets/optimized/blog2-1120.webp";
+import img3Small from "../../assets/optimized/blog3-640.webp";
+import img3Large from "../../assets/optimized/blog3-1120.webp";
+import Reveal from "../ui/Reveal";
 
-const BlogsData = [
+const MEDIUM_URL = "https://medium.com/@sheyasolutionsllc";
+
+const posts = [
   {
-    id: 1,
-    image: Img3,
-    link:"https://medium.com/@sheyasolutionsllc/learning-from-home-a-better-option-b8cfe0537055",
-    title: "LEARNING FROM HOME; A BETTER OPTION?",
+    image: [img3Small, img3Large],
+    link: `${MEDIUM_URL}/learning-from-home-a-better-option-b8cfe0537055`,
+    title: "Learning from home: a better option?",
     description:
-      "Learning from home, also known as distance learning or homeschooling, has an aged and evolving history. Here are some key Events.",
-    author: "Sheya Solutions LLC",
-    date: "April 22, 2022",
+      "Learning from home, also known as distance learning or homeschooling, has a long and evolving history. Here are some key events.",
   },
   {
-    id: 2,
-    image: Img2,
-    link:"https://medium.com/@sheyasolutionsllc/scaling-through-academic-journey-successfully-49aaf2a43217",
-    title: "SCALING THROUGH ACADEMIC JOURNEY SUCCESSFULLY",
+    image: [img2Small, img2Large],
+    link: `${MEDIUM_URL}/scaling-through-academic-journey-successfully-49aaf2a43217`,
+    title: "Scaling through the academic journey successfully",
     description:
-      "Undoubtedly, every student’s dream is to ascend to a point of academic ease and excellence but a wish is never enough",
-    author: "Sheya Solutions LLC",
-    date: "April 22, 2022",
+      "Every student dreams of reaching a point of academic ease and excellence, but a wish is never enough.",
   },
   {
-    id: 3,
-    image: Img1,
-    link:"https://medium.com/@sheyasolutionsllc/unlocking-the-key-to-career-growth-5560f8ce5c9b",
-    title: "UNLOCKING THE KEY TO YOUR CAREER GROWTH",
+    image: [img1Small, img1Large],
+    link: `${MEDIUM_URL}/unlocking-the-key-to-career-growth-5560f8ce5c9b`,
+    title: "Unlocking the key to your career growth",
     description:
-      "After Investing a whole of resources and time into your Education, one of the Questions that lingers on your mind is",
-    author: "Sheya Solutions LLC",
-    date: "April 22, 2022",
+      "After investing so much time and so many resources in your education, one question lingers on your mind.",
   },
 ];
 
 const BlogsComp = () => {
   return (
-    <>
-      <span id="blog"></span>
-      <div className="bg-gray-100 dark:bg-gray-900 dark:text-white py-10 pb-14">
-        <section data-aos="fade-up" className="container ">
-          <h1 className="my-8 border-l-8 border-primary/50 py-2 pl-2 text-3xl font-semibold">
-            Our Blogs
-          </h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {BlogsData.map((item) => (
-              <BlogCard key={item.id} {...item} />
-            ))}
-          </div>
-          <div className="text-center">
-            <button className="primary-btn font-extrabold">
-              <a
-                href="https://medium.com/@sheyasolutionsllc"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View All Posts
-              </a>
-            </button>
-          </div>
-        </section>
+    <section id="blog" className="section border-t border-line bg-surface/60">
+      <div className="container">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="section-title">From our blog</h2>
+          <a
+            href={MEDIUM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-ghost btn-sm"
+          >
+            <span className="btn-icon" aria-hidden="true">
+              <FaMedium />
+            </span>
+            View all posts
+          </a>
+        </Reveal>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map(({ image, link, title, description }, i) => (
+            <Reveal
+              as="article"
+              key={title}
+              delay={i * 90}
+              className={`card ${
+                i === posts.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
+            >
+              <div className="panel">
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="panel-body group flex flex-col"
+                >
+                  <div className="m-2 overflow-hidden rounded-[1.125rem]">
+                    <img
+                      src={image[0]}
+                      srcSet={`${image[0]} 640w, ${image[1]} 1120w`}
+                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
+                      width="640"
+                      height="360"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 min-[380px]:p-6 sm:p-7">
+                    <h3 className="text-xl leading-snug transition-colors duration-300 group-hover:text-gold sm:text-[1.375rem]">
+                      {title}
+                    </h3>
+                    <p className="mb-6 mt-3">{description}</p>
+                    <span className="mt-auto flex items-center justify-between border-t border-line pt-5 font-display font-medium text-gold">
+                      Read on Medium
+                      <span
+                        aria-hidden="true"
+                        className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 transition-colors duration-300 group-hover:bg-primary group-hover:text-dark"
+                      >
+                        <FaArrowRight className="text-sm transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
+                      </span>
+                    </span>
+                  </div>
+                </a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </>
+    </section>
   );
 };
 

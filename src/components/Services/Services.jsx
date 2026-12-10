@@ -1,107 +1,75 @@
-import { redirectToWhatsApp } from "../../utils/whatsapp";
-import Icon1 from "../../assets/brands/ssllcicon1.png";
-import Icon2 from "../../assets/brands/ssllcison2.png";
-import Icon3 from "../../assets/brands/ssllcicon3.png";
-import Icon4 from "../../assets/brands/ssllcicon4.png";
-const skillsData = [
+import iconResearch from "../../assets/optimized/icon-research.png";
+import iconData from "../../assets/optimized/icon-data.png";
+import iconTutoring from "../../assets/optimized/icon-tutoring.png";
+import iconWriting from "../../assets/optimized/icon-writing.png";
+import Reveal from "../ui/Reveal";
+import WhatsAppButton from "../ui/WhatsAppButton";
+
+const services = [
   {
-    name: "High-Quality Research Services",
-    icon: Icon1,
-    link: "#",
+    name: "High-quality research services",
+    icon: iconResearch,
     description:
-      "We pride ourselves on delivering high-quality academic and business research services that meet the diverse needs of our global clientele. Our commitment to excellence ensures that we consistently exceed client expectations, fostering trust and loyalty.",
-    aosDelay: "0",
+      "We deliver academic and business research that meets the varied needs of clients around the world. Our commitment to excellence means we consistently exceed expectations, and that is how we earn trust and loyalty.",
   },
   {
-    name: "Advanced Data Analysis Techniques",
-    icon: Icon2,
-    link: "#",
+    name: "Advanced data analysis techniques",
+    icon: iconData,
     description:
-      " By leveraging cutting-edge data analysis techniques, we enhance the reliability and depth of our research findings. This not only differentiates us from competitors but also positions us as thought leaders in the research consultancy space.",
-    aosDelay: "300",
+      "Cutting-edge data analysis makes our research findings more reliable and gives them more depth. It sets us apart from other consultancies and positions us as thought leaders in research.",
   },
   {
-    name: "Academic Online Tutoring",
-    icon: Icon3,
-    link: "#",
+    name: "Academic online tutoring",
+    icon: iconTutoring,
     description:
-      "We offer Proven and Reliable  Academic Tutoring and Assignment  Help Opportunities for Students at all levels through the Internet Globally, We can totally guarantee you an 100% success rate in any of your Academic Engagements without any Hurdles.",
-    aosDelay: "500",
+      "Proven, reliable tutoring and assignment help for students at every level, delivered online anywhere in the world. We guarantee a 100% success rate in your academic work, without the hurdles.",
   },
   {
-    name: "Fail-proof Academic Writing Services",
-    icon: Icon4,
-    link: "#",
+    name: "Fail-proof academic writing services",
+    icon: iconWriting,
     description:
-      " Our Geeks are one of top Percenters in Delivering Tailored and Successful Projects in Research Papers, Essays, Resumes, Business Proposals and Presentations. We put in Mind Details and the Desired Goals of our Respective Clients, ensuring the Whole Process goes incredibly well.",
-    aosDelay: "700",
+      "Our experts are among the best at delivering tailored research papers, essays, resumes, business proposals and presentations. We keep your details and goals in mind at every step, so the whole process goes smoothly.",
   },
 ];
+
 const Services = () => {
   return (
-    <>
-      <span id="about"></span>
-      <div className="bg-gray-100 dark:bg-black dark:text-white py-12 sm:grid sm:place-items-center">
-        <div className="container">
-          {/* Header */}
-          <div className="pb-12 text-center space-y-3">
-            <h1
-              data-aos="fade-up"
-              className="text-3xl font-semibold sm:text-3xl text-black dark:text-primary"
-            >
-              Explore Our Services
-            </h1>
-            <p
-              data-aos="fade-up"
-              className="text-gray-600 italic dark:text-gray-400 text-lg"
-            >
-              We are A Transformative Business that aims to redefine the
-              Landscape of academic and business research.
-            </p>
-          </div>
+    <section id="services" className="section relative [overflow-x:clip]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[-10%] top-1/3 h-[620px] w-[620px] -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(192_164_98/0.1),transparent)]"
+      />
+      <div className="container relative grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="section-title">Our services</h2>
+          <p className="mt-5 max-w-md text-lg">
+            A transformative business that aims to redefine the landscape of
+            academic and business research.
+          </p>
+          <WhatsAppButton className="mt-8" />
+        </Reveal>
 
-          {/* services cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-4">
-            {skillsData.map((skill) => (
-              <div
-                key={skill.name}
-                data-aos="fade-up"
-                data-aos-delay={skill.aosDelay}
-                className="card space-y-3 sm:space-y-4 p-4"
-              >
-                <div>
-                  <img
-                    src={skill.icon}
-                    className=" w-16 h-16 lg:w-32 rounded-full lg:h-32"
-                  />
+        <ul className="grid gap-5 sm:grid-cols-2">
+          {services.map(({ name, icon, description }, i) => (
+            <Reveal as="li" key={name} delay={i * 80} className="card">
+              <div className="panel">
+                <div className="panel-body flex flex-col p-6 sm:p-7">
+                  <span className="card-icon icon-tile">
+                    <span
+                      aria-hidden="true"
+                      className="icon-mask h-8 w-8 text-gold"
+                      style={{ "--icon": `url(${icon})` }}
+                    />
+                  </span>
+                  <h3 className="mt-6 text-xl leading-snug">{name}</h3>
+                  <p className="mt-3 text-[0.98rem]">{description}</p>
                 </div>
-                <h1 className="text-lg text-primary font-semibold">
-                  {skill.name}
-                </h1>
-                <p className="text-gray-600 dark:text-gray-400">
-                  {skill.description}
-                </p>
               </div>
-            ))}
-          </div>
-
-          {/* button */}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="900"
-            data-aos-offset="0"
-            className="text-center mt-4 sm:mt-8"
-          >
-            <button
-              onClick={redirectToWhatsApp}
-              className="primary-btn font-bold"
-            >
-              Get In Touch
-            </button>
-          </div>
-        </div>
+            </Reveal>
+          ))}
+        </ul>
       </div>
-    </>
+    </section>
   );
 };
 

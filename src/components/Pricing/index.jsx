@@ -1,113 +1,128 @@
-// import { FaCameraRetro } from "react-icons/fa";
-// import { GiNotebook } from "react-icons/gi";
-// import { SlNote } from "react-icons/sl";
-import { redirectToWhatsApp } from "../../utils/whatsapp";
-import Icon2 from "../../assets/brands/ssllcison2.png";
-import Icon3 from "../../assets/brands/ssllcicon3.png";
-import Icon4 from "../../assets/brands/ssllcicon4.png";
-const skillsData = [
+import iconData from "../../assets/optimized/icon-data.png";
+import iconTutoring from "../../assets/optimized/icon-tutoring.png";
+import iconWriting from "../../assets/optimized/icon-writing.png";
+import Reveal from "../ui/Reveal";
+import WhatsAppButton from "../ui/WhatsAppButton";
+
+const packages = [
   {
-    name: "Advanced Data Analysis Techniques",
-    icon: Icon2,
-    link: "#",
-    description: [
-      "Discussion and Dissertation  NGN50,000 (Fifty thousand Naira only) $40.00 equivalent",
-    ],
-    aosDelay: "0",
+    name: "Advanced data analysis",
+    icon: iconData,
+    items: [{ label: "Discussion and dissertation", ngn: "50,000", usd: "40" }],
   },
   {
-    name: "Academic Online Tutoring",
-    icon: Icon3,
-    link: "#",
-    description: [
-      "Online classes for twelve (12)  weeks NGN500,000 (Five Hundred Thousand Naira only) $600.00 equivalent .",
-      "Online classes for seven (7)  weeks NGN300,000 (Three Hundred Thousand Naira only) $450.00 equivalent.",
+    name: "Academic online tutoring",
+    icon: iconTutoring,
+    items: [
+      { label: "Online classes, 12 weeks", ngn: "500,000", usd: "600" },
+      { label: "Online classes, 7 weeks", ngn: "300,000", usd: "450" },
     ],
-    aosDelay: "300",
   },
   {
-    name: "Fail-proof Academic Writing Services",
-    icon: Icon4,
-    link: "#",
-    description: [
-      "Essay Writing NGN40,000 (Fourty Thousand Naira only) $30.00 equivalent per page.",
-      "PowerPoint Presentation NGN70,000 (Seventy Thousand Naira only) $50.00 equivalent.",
-      "Literature Review NGN30,000 (Thirty Thousand Naira only) $20.00 equivalent per page.",
+    name: "Academic writing",
+    icon: iconWriting,
+    items: [
+      { label: "Essay writing", ngn: "40,000", usd: "30", unit: "per page" },
+      { label: "PowerPoint presentation", ngn: "70,000", usd: "50" },
+      {
+        label: "Literature review",
+        ngn: "30,000",
+        usd: "20",
+        unit: "per page",
+      },
     ],
-    aosDelay: "500",
   },
 ];
+
+// Feeds the pointer position to the CSS glow on each panel.
+const trackPointer = (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+};
+
 const Pricing = () => {
   return (
-    <>
-      <span id="pricing"></span>
-      <div className="bg-gray-100 dark:bg-black dark:text-white py-12 sm:grid sm:place-items-center">
-        <div className="container">
-          {/* Header */}
-          <div className="pb-12 text-center space-y-3">
-            <h1
-              data-aos="fade-up"
-              className="text-3xl font-semibold sm:text-3xl text-violet-950 dark:text-primary"
-            >
-              Explore Our Packages and Pricing
-            </h1>
-            <p
-              data-aos="fade-up"
-              className="text-gray-600 lg:w-1/2 m-auto dark:text-gray-400 text-md font-semibold"
-            >
-              We offer 30 minutes of{" "}
-              <span className="text-green-500">FREE</span> consultation for any
-              package of your choice, kindly click the button below to book a
-              session.
+    <section
+      id="pricing"
+      className="section border-y border-line bg-surface/60"
+    >
+      <div className="container">
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 className="section-title">Packages and pricing</h2>
+            <p className="mt-5 max-w-xl text-lg">
+              Every package comes with a free 30-minute consultation. Book a
+              session and we will work out what you need.
             </p>
           </div>
+          <WhatsAppButton
+            className="self-start lg:self-auto"
+            message="Hi, I'd like to book a free 30-minute consultation with Sheya Solutions LLC."
+          >
+            Book a free consultation
+          </WhatsAppButton>
+        </Reveal>
 
-          {/* services cards */}
-          <div className="animate-none grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {skillsData.map((skill) => (
-              <div
-                key={skill.name}
-                data-aos="fade-up"
-                data-aos-delay={skill.aosDelay}
-                className=" border-2 shadow-md rounded-lg dark:border-primary border-gray-400 w-full space-y-3 sm:space-y-4 p-4"
-              >
-                <div className="">
-                  <img
-                    src={skill.icon}
-                    className=" w-16 h-16 lg:w-32 rounded-full lg:h-32"
-                  />
-                </div>
-                <h1 className="text-lg text-primary font-semibold">
-                  {skill.name}
-                </h1>
-                <div className="text-gray-600 dark:text-gray-400">
-                  {skill.description.map((desc, index) => (
-                    <li className=" p-2 font-extrabold text-md" key={index}>
-                      {desc}
-                    </li>
-                  ))}
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {packages.map(({ name, icon, items }, i) => (
+            <Reveal
+              key={name}
+              delay={i * 90}
+              className={`card ${
+                i === packages.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
+            >
+              <div className="panel">
+                <div
+                  onPointerMove={trackPointer}
+                  className="panel-body glow flex flex-col p-5 min-[380px]:p-6 sm:p-8 lg:p-6 xl:p-8"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="card-icon icon-tile">
+                      <span
+                        aria-hidden="true"
+                        className="icon-mask h-8 w-8 text-gold"
+                        style={{ "--icon": `url(${icon})` }}
+                      />
+                    </span>
+                    <h3 className="text-xl leading-tight">{name}</h3>
+                  </div>
+
+                  <dl className="mt-7">
+                    {items.map(({ label, ngn, usd, unit }) => (
+                      <div key={label} className="border-t border-line py-5">
+                        <dt className="text-[0.9375rem] text-muted">{label}</dt>
+                        <dd className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <span className="font-display text-[1.875rem] font-semibold leading-none tabular-nums text-ink">
+                            <span className="mr-1.5 text-sm font-medium text-gold">
+                              NGN
+                            </span>
+                            {ngn}
+                          </span>
+                          <span className="text-[0.9375rem] text-muted">
+                            ${usd} equivalent{unit ? `, ${unit}` : ""}
+                          </span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="mt-auto border-t border-line pt-6">
+                    <WhatsAppButton
+                      message={`Hi, I'd like to ask about the ${name.toLowerCase()} package.`}
+                      className="btn-ghost btn-sm w-full"
+                    >
+                      Ask about this package
+                    </WhatsAppButton>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-
-          {/* button */}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="900"
-            data-aos-offset="0"
-            className="text-center mt-4 sm:mt-8"
-          >
-            <button
-              onClick={redirectToWhatsApp}
-              className="primary-btn font-bold"
-            >
-              For more Enquires
-            </button>
-          </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-    </>
+    </section>
   );
 };
 

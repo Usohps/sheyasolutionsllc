@@ -1,32 +1,34 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { BiSolidSun, BiSolidMoon } from "react-icons/bi";
 
 const DarkMode = () => {
-  const [theme, setTheme] = React.useState(
-    localStorage.getItem("theme") ? localStorage.getItem("theme") : "light"
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains("dark") ? "dark" : "light",
   );
 
-  const element = document.documentElement; // access to html element
-
-  // set theme to localStorage and html element
-  React.useEffect(() => {
-    localStorage.setItem("theme", theme);
-    if (theme === "dark") {
-      element.classList.add("dark");
-    } else {
-      element.classList.remove("light");
-      element.classList.remove("dark");
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#0d0d0c" : "#f5f4ee");
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {
+      // Storage unavailable (private mode): the toggle still works for this visit.
     }
-  });
+  }, [theme]);
+
+  const next = theme === "dark" ? "light" : "dark";
 
   return (
-    <>
-      {theme === "dark" ? (
-        <BiSolidSun onClick={() => setTheme("light")} className="text-2xl" />
-      ) : (
-        <BiSolidMoon onClick={() => setTheme("dark")} className="text-2xl" />
-      )}
-    </>
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={`Switch to ${next} theme`}
+      className="grid h-11 w-11 place-items-center text-xl text-ink transition-colors duration-200 hover:text-gold"
+    >
+      {theme === "dark" ? <BiSolidSun /> : <BiSolidMoon />}
+    </button>
   );
 };
 

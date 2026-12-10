@@ -1,34 +1,544 @@
-@import url("https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-h1 {
-  font-family: "Space Grotesk", sans-serif;
-}
-p {
-  font-family: "Karla", sans-serif;
-  line-height: 24px;
-}
-@layer utilities {
-  .text-balance {
+/* ------------------------------------------------------------------
+   Theme tokens. Brand gold (#c0a462) and the logo's charcoal (#1e1e1d)
+   are the anchors; everything else is derived from them.
+------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --bg: 245 244 238;
+    --surface: 255 255 252;
+    --ink: 17 17 17;
+    --body: 62 62 58;
+    --muted: 98 98 92;
+    --gold: 122 99 37; /* darkened gold, readable on light backgrounds */
+    --line: 17 17 17 / 0.14;
+    --grid: 17 17 17 / 0.05;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 13 13 12;
+    --surface: 24 24 23;
+    --ink: 236 236 226;
+    --body: 184 184 174;
+    --muted: 136 136 131;
+    --gold: 192 164 98;
+    --line: 192 164 98 / 0.22;
+    --grid: 192 164 98 / 0.06;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-ink;
     text-wrap: balance;
   }
-}
 
-html {
-  scroll-behavior: smooth;
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: #c0a462;
+    color: #111111;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--gold));
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
-  .link {
-    @apply cursor-pointer hover:underline;
+  /* ---- Surfaces ---------------------------------------------------
+     A rounded panel: soft gradient fill, hairline border, a faint gold
+     edge light (top-left and bottom-right) and a resting shadow. */
+  .panel {
+    --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset,
+      0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.55);
+    --panel-shadow-hover: 0 1px 0 rgb(255 255 255 / 0.06) inset,
+      0 2px 4px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.75),
+      0 0 0 1px rgb(192 164 98 / 0.18);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border: 1px solid rgb(var(--line));
+    background: linear-gradient(
+      165deg,
+      rgb(var(--surface)) 0%,
+      rgb(var(--surface) / 0.72) 100%
+    );
+    box-shadow: var(--panel-shadow);
+    transition: border-color 0.4s var(--ease-out),
+      box-shadow 0.5s var(--ease-out);
   }
-  .button-outline {
-    @apply rounded-md border-2 border-primary hover:bg-primary/80 hover:text-black duration-500 py-2 px-6 text-primary tracking-wider;
+  :root:not(.dark) .panel {
+    --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 1px 2px rgb(60 48 18 / 0.05), 0 14px 34px -18px rgb(60 48 18 / 0.22);
+    --panel-shadow-hover: 0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 2px 6px rgb(60 48 18 / 0.06), 0 30px 56px -24px rgb(60 48 18 / 0.32),
+      0 0 0 1px rgb(122 99 37 / 0.14);
+    background: linear-gradient(
+      165deg,
+      rgb(var(--surface)) 0%,
+      rgb(250 248 241) 100%
+    );
+  }
+  /* Gold edge light, drawn as a gradient border. */
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(192 164 98 / 0.7),
+      transparent 32%,
+      transparent 68%,
+      rgb(192 164 98 / 0.35)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0.45;
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .panel > .panel-body {
+    position: relative;
+    height: 100%;
+    border-radius: inherit;
   }
 
-  .primary-btn {
-    @apply bg-primary text-white hover:bg-primary/80  duration-500 rounded-lg py-2 px-4;
+  /* Icon tile used inside cards. */
+  .icon-tile {
+    @apply grid h-14 w-14 shrink-0 place-items-center rounded-2xl;
+    background: linear-gradient(
+      145deg,
+      rgb(192 164 98 / 0.22),
+      rgb(192 164 98 / 0.06)
+    );
+    box-shadow: inset 0 0 0 1px rgb(192 164 98 / 0.22),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  /* ---- Buttons ----------------------------------------------------
+     Primary: a brushed-gold pill with a bevel highlight and a light
+     sweep on hover. Ghost: the same pill drawn as a gold hairline. */
+  .btn {
+    @apply relative isolate inline-flex min-h-[3.125rem] items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-6 font-display text-base font-semibold text-dark;
+    background: linear-gradient(180deg, #dcc68e 0%, #c0a462 55%, #a98d4d 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -2px 0 rgb(0 0 0 / 0.16), 0 6px 18px -8px rgb(192 164 98 / 0.6);
+    transition: filter 0.3s, box-shadow 0.3s, transform 0.2s var(--ease-out);
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.5) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--ease-out);
+  }
+  .btn:hover {
+    filter: brightness(1.06) saturate(1.08);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -2px 0 rgb(0 0 0 / 0.16), 0 10px 26px -8px rgb(192 164 98 / 0.75);
+  }
+  .btn:hover::after {
+    transform: translateX(120%);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.22);
+  }
+
+  /* Icon sits in its own segment, split by an engraved line. */
+  .btn-icon {
+    @apply -ml-1 flex items-center self-stretch pr-3 text-xl;
+    border-right: 1px solid rgb(0 0 0 / 0.2);
+    box-shadow: 1px 0 0 rgb(255 255 255 / 0.25);
+  }
+
+  /* In a full-width button the icon stays left and the label centres
+     in the remaining space. */
+  .btn-label {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .btn-sm {
+    @apply min-h-[2.625rem] gap-2.5 px-4 text-[0.9375rem] sm:px-5;
+  }
+  .btn-sm .btn-icon {
+    @apply pr-2.5 text-lg;
+  }
+
+  .btn-ghost {
+    @apply text-ink;
+    background: transparent;
+    border: 1px solid rgb(var(--gold) / 0.55);
+    box-shadow: none;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s,
+      transform 0.2s var(--ease-out);
+  }
+  .btn-ghost::after {
+    display: none;
+  }
+  .btn-ghost:hover {
+    filter: none;
+    box-shadow: none;
+    border-color: rgb(var(--gold));
+    background-color: rgb(var(--gold) / 0.1);
+    color: rgb(var(--gold));
+  }
+  .btn-ghost:active {
+    box-shadow: none;
+  }
+  .btn-ghost .btn-icon {
+    @apply ml-0 pr-0;
+    border-right: 0;
+    box-shadow: none;
+    color: rgb(var(--gold));
+  }
+  .btn-ghost .btn-label {
+    flex: 0 1 auto;
+  }
+
+  /* ---- Cards ------------------------------------------------------
+     .card wraps a .panel. On hover it lifts, the shadow deepens, the
+     border and gold edge brighten and the icon tile tilts. On touch
+     screens it gives a small press instead. */
+  .card {
+    position: relative;
+    transition: translate 0.5s var(--ease-out), scale 0.3s var(--ease-out);
+  }
+  .card > .panel {
+    height: 100%;
+  }
+  .card-icon {
+    transition: transform 0.5s var(--ease-out), box-shadow 0.4s;
+  }
+  @media (hover: hover) {
+    .card:hover,
+    .card:focus-within {
+      translate: 0 -6px;
+    }
+    .card:hover > .panel,
+    .card:focus-within > .panel {
+      border-color: rgb(var(--gold) / 0.45);
+      box-shadow: var(--panel-shadow-hover);
+    }
+    .card:hover > .panel::after,
+    .card:focus-within > .panel::after {
+      opacity: 1;
+    }
+    .card:hover .card-icon {
+      transform: translateY(-2px) rotate(-6deg);
+      box-shadow: inset 0 0 0 1px rgb(192 164 98 / 0.5),
+        0 8px 20px -8px rgb(192 164 98 / 0.55);
+    }
+  }
+  @media (hover: none) {
+    .card:active {
+      scale: 0.985;
+    }
+  }
+
+  /* Gentle hover-independent float for the hero stat card. */
+  .float {
+    animation: float 6s ease-in-out 2s infinite;
+  }
+
+  /* Text link with a line that draws in from the left. */
+  .link-line {
+    @apply relative inline-block font-medium text-ink;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+      no-repeat;
+    transition: background-size 0.4s var(--ease-out), color 0.25s;
+    padding-bottom: 2px;
+  }
+  .link-line:hover,
+  .link-line[aria-current="true"] {
+    background-size: 100% 1px;
+    color: rgb(var(--gold));
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .section-title {
+    font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  /* Service icons are alpha masks, so they take any colour. */
+  .icon-mask {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  /* Faint engineering grid behind the hero. */
+  .grid-backdrop {
+    background-image: linear-gradient(rgb(var(--grid)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid)) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 70% at 60% 35%,
+      #000 20%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(
+      ellipse 80% 70% at 60% 35%,
+      #000 20%,
+      transparent 75%
+    );
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion
+------------------------------------------------------------------- */
+
+/* Scroll reveal (see components/ui/Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.8s var(--ease-out) var(--d, 0ms),
+    transform 0.8s var(--ease-out) var(--d, 0ms),
+    translate 0.5s var(--ease-out), scale 0.3s var(--ease-out);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero load sequence */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+.hero-word > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  animation: rise 0.9s var(--ease-out) forwards;
+  animation-delay: calc(120ms + var(--i) * 55ms);
+}
+.hero-fade {
+  opacity: 0;
+  animation: fade-up 0.9s var(--ease-out) forwards;
+  animation-delay: var(--d, 600ms);
+}
+.hero-photo {
+  clip-path: inset(0 100% 0 0);
+  animation: wipe 1.2s var(--ease-out) 0.25s forwards;
+}
+.hero-photo img {
+  transform: scale(1.12);
+  animation: settle 1.8s var(--ease-out) 0.25s forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes settle {
+  to {
+    transform: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+/* Marquee */
+.marquee {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Testimonial auto-advance timer */
+.quote-timer {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: timer 8s linear forwards;
+}
+.quotes:hover .quote-timer,
+.quotes:focus-within .quote-timer {
+  animation-play-state: paused;
+}
+@keyframes timer {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Page scroll progress, pure CSS where supported */
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: timer linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Pointer-following glow on pricing panels */
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(192 164 98 / 0.16),
+    transparent 65%
+  );
+}
+.glow:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .hero-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .hero-word > span,
+  .hero-photo img {
+    transform: none;
+    animation: none;
+  }
+  .hero-photo {
+    clip-path: none;
+    animation: none;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
+  .quote-timer {
+    animation: none;
+  }
+  .btn::after {
+    display: none;
+  }
+  .float {
+    animation: none;
+  }
+  .card,
+  .card-icon,
+  .panel,
+  .panel::after {
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-within {
+    translate: none;
   }
 }

@@ -2,9 +2,29 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sheya Solutions LLC</title>
+    <title>Sheya Solutions LLC | Research consultancy, tutoring and academic writing</title>
+    <meta
+      name="description"
+      content="Sheya Solutions LLC provides academic and business research, advanced data analysis, online tutoring and academic writing for institutions, researchers and businesses worldwide."
+    />
+    <meta name="theme-color" content="#0d0d0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sheya Solutions LLC" />
+    <meta
+      property="og:description"
+      content="Academic and business research, data analysis, online tutoring and academic writing."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Apply the saved theme before first paint. Dark is the default.
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
